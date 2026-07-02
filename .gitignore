@@ -1,0 +1,28 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Apio / FPGA build outputs
+_build/
+*.bin
+*.asc
+*.json
+*.pnr
+*.vcd
+*.fst
+*.gtkw~
+.sconsign.dblite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
