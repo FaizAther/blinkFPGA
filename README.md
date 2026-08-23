@@ -105,6 +105,9 @@ Build and upload any example:
 cd leds    # or template
 apio build
 apio upload
+cd blinky_basic
+apio test
+apio sim
 ```
 
 List all available examples:

@@ -1,0 +1,26 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*]
+[dumpfile] "_build/default/Blinky_tb.vcd"
+[timestart] 0
+[size] 1200 700
+[pos] -1 -1
+*-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] Blinky_tb.
+[sst_width] 280
+[signals_width] 100
+[sst_expanded] 1
+[sst_vpaned_height] 200
+@28
+Blinky_tb.CLK
+Blinky_tb.SW1
+Blinky_tb.SW2
+Blinky_tb.SW4
+Blinky_tb.LED1
+Blinky_tb.LED2
+Blinky_tb.LED3
+Blinky_tb.LED4
+Blinky_tb.UUT.counter
+@29
+[pattern_trace] 1
+[pattern_trace] 0
