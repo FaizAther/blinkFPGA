@@ -1,0 +1,15 @@
+[*] GTKWave display configuration for 'apio sim ShiftRegister_tb.v'
+[*] THIS FILE WAS GENERATED AUTOMATICALLY BY APIO.
+[*] DO NOT EDIT IT MANUALLY!
+[*] To customize this file, run 'apio sim ShiftRegister_tb.v'
+[*] and save the file from GTKWave.
+
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+
+[*]
+ShiftRegister_tb.CLK
+ShiftRegister_tb.LED1
+ShiftRegister_tb.LED2
+ShiftRegister_tb.LED3
+ShiftRegister_tb.LED4
+ShiftRegister_tb.SW1

@@ -26,7 +26,7 @@ module Test (
   reg r_LED4 = 1'b0;
   reg r_LED4_state = 1'b0;
   assign LED4 = r_LED4_state;
-  always @(posedge CLK, SW4)
+  always @(posedge CLK)
   begin
     if (SW4)
     begin
