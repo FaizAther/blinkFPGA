@@ -1,0 +1,43 @@
+// Go board Thunderbird-style turn lights (4 LEDs only)
+// Outputs: {LED1, LED2, LED3, LED4}   1 = on
+// Left:  grow L1 → L4
+// Right: grow L4 → L1
+// Policy: left&&right in IDLE → stay IDLE
+
+digraph GoBoardTurnFSM {
+  rankdir=LR;
+  fontname="Helvetica";
+  node [shape=circle, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  IDLE [label="IDLE\n0000", style=bold, peripheries=2];
+
+  // Left fill: toward LED4
+  L1 [label="L1\n1000"];
+  L2 [label="L2\n1100"];
+  L3 [label="L3\n1110"];
+  L4 [label="L4\n1111"];
+
+  // Right fill: toward LED1
+  R1 [label="R1\n0001"];
+  R2 [label="R2\n0011"];
+  R3 [label="R3\n0111"];
+  R4 [label="R4\n1111"];
+
+  IDLE -> L1 [label="left · ¬right"];
+  IDLE -> R1 [label="right · ¬left"];
+  IDLE -> IDLE [label="else\n(incl. left∧right)"];
+
+  L1 -> L2 [label="clk / *"];
+  L2 -> L3 [label="clk / *"];
+  L3 -> L4 [label="clk / *"];
+  L4 -> IDLE [label="clk / *"];
+
+  R1 -> R2 [label="clk / *"];
+  R2 -> R3 [label="clk / *"];
+  R3 -> R4 [label="clk / *"];
+  R4 -> IDLE [label="clk / *"];
+
+  labelloc="t";
+  label="Go board turn FSM (Moore) — 4 LEDs\nreset → IDLE from any state\nLeft grows 1000→1100→1110→1111; right grows 0001→0011→0111→1111\n* = finish pattern even if left/right released\nRepeat if still asserted alone when back in IDLE";
+}
