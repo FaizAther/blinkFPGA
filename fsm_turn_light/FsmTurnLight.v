@@ -37,16 +37,17 @@ endmodule
 module QuadLight (
   input clk,
   input [3:0] val,
+  input invert,
   output LED1,
   output LED2,
   output LED3,
   output LED4
 );
-
-  assign LED1 = val[0];
-  assign LED2 = val[1];
-  assign LED3 = val[2];
-  assign LED4 = val[3];
+  wire [3:0] lit = invert ? {val[0], val[1], val[2], val[3]} : val;
+  assign LED1 = lit[0];
+  assign LED2 = lit[1];
+  assign LED3 = lit[2];
+  assign LED4 = lit[3];
 endmodule
 
 module FsmTurnLight (
@@ -88,24 +89,24 @@ localparam [3:0]
   end
 
   one_sec_pulse osp (.CLK(CLK), .rst(rst), .clk_en(one_sec_clk));
-  QuadLight ql (.clk(osp), .val(val), .LED1(LED1), .LED2(LED2), .LED3(LED3), .LED4(LED4));
+  QuadLight ql (.clk(osp), .invert(invert), .val(val), .LED1(LED1), .LED2(LED2), .LED3(LED3), .LED4(LED4));
   always @(posedge one_sec_clk)
   begin
     if (state == 2'b00)
     begin
-      val <= invert ? {P1[0], P1[1], P1[2], P1[3]} : P1;
+      val <= P1;
     end
     else if (state == 2'b01)
     begin
-      val <= invert ? {P2[0], P2[1], P2[2], P2[3]} : P2;
+      val <= P2;
     end
     else if (state == 2'b10)
     begin
-      val <= invert ? {P3[0], P3[1], P3[2], P3[3]} : P3;
+      val <= P3;
     end
     else if (state == 2'b11)
     begin
-      val <= invert ? {P4[0], P4[1], P4[2], P4[3]} : P4;
+      val <= P4;
     end
     state <= state + 1;
     if (state == 3'b100)
