@@ -1,0 +1,37 @@
+---
+description: Give hints only, and edit only what the user explicitly asked to change
+alwaysApply: true
+---
+
+# How to process prompts
+
+Give hints when the user is figuring something out. Change only the files and lines they explicitly named.
+
+## Hints, not answers
+
+When the user asks for a hint, a check, or whether an idea is close, do not supply the finished expression, the corrected code, or a yes/no that ends the problem.
+
+- Point at the row, operator, or case to inspect.
+- Leave the last step for them.
+
+```verilog
+// User wrote: assign co = a & (b | ci) + ~a & (b & ci);
+// ❌ BAD: rewrite it as assign co = (a & b) | (a & ci) | (b & ci);
+// ✅ GOOD: "Check the row a=0, b=1, ci=1. In Verilog, + is not OR."
+```
+
+Give the full answer only when they explicitly ask for the answer, the implementation, or the fix.
+
+## Edit only what was asked
+
+Modify a file only when the request names that change. Leave nearby bugs, typos, and wrong logic alone.
+
+- Asked to add tests: edit the testbench. Do not repair the design.
+- Asked to fill a comment or README: edit that text. Do not refactor the module.
+- Asked not to fix the code: do not fix it.
+
+```text
+User: add tests for the full adder. dont fix the code
+❌ BAD: correct FullAdder's assign while adding tests
+✅ GOOD: add the test cases only
+```

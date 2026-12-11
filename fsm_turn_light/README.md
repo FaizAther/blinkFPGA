@@ -72,7 +72,17 @@ Only **IDLE** should look at `left`/`right`. Mid-sequence advances on the **tick
 | `<=` in `always @(posedge CLK)` | Flip-flops / FSM state |
 | `=` in `always @(*)` | Combo procedural block |
 
+**Rule of thumb**
+
+- Must **remember** something across time? → `always @(posedge CLK)` with `<=`
+- Just **compute** from what’s true right now? → `always @(*)` with `=` or a plain `assign`
+- **Connect** bits to pins with no logic? → `assign` outside is enough (often clearer than `@(*)`)
+
+**For this FSM:** next-state + lights stay in `@(*)`; only `state_p` updates live in the `posedge CLK` block (`state_p <= state_n` when `clk_en`).
+
 Don’t treat a 1-cycle `clk_en` pulse as `always @(posedge clk_en)` — prefer `always @(posedge CLK) if (clk_en) …`.
+
+`always @(*)` does **not** advance the machine by itself; it only drives `state_n` (the suggested next). The register + `clk_en` is what **takes** that suggestion once per slow tick.
 
 ### Module ports vs “globals”
 
